@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "PkE6JAtvcMMy7xeWMnVJt"
+uri = "file://.agents/outputs/hr-analytics-report.md"
+type = "text"
+title = "HR Analytics Report — Nexus HR Dashboard"
