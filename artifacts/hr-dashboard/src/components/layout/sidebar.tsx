@@ -7,6 +7,7 @@ import {
   Smile, 
   Briefcase,
   ShieldAlert,
+  CalendarClock,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -20,6 +21,7 @@ export function Sidebar() {
     { href: "/salary", label: "Compensation", icon: DollarSign },
     { href: "/satisfaction", label: "Satisfaction", icon: Smile },
     { href: "/employees", label: "Employees", icon: Users },
+    { href: "/stay-interviews", label: "Stay Interviews", icon: CalendarClock },
   ];
 
   return (

@@ -282,6 +282,20 @@ paths:
                 items:
                   $ref: "#/components/schemas/TenureBucket"
 
+  /hr/stay-interviews/schedule:
+    get:
+      operationId: getStayInterviewSchedule
+      tags: [hr]
+      summary: Get monthly stay-interview schedule
+      description: Returns the top 20 highest-risk employees for the current month with personalized conversation guides
+      responses:
+        "200":
+          description: Stay-interview schedule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StayInterviewSchedule"
+
   /hr/attrition/risk-scores:
     get:
       operationId: getAttritionRiskScores
@@ -920,3 +934,95 @@ components:
           type: string
         count:
           type: integer
+
+    ConversationGuideSection:
+      type: object
+      required:
+        - topic
+        - questions
+      properties:
+        topic:
+          type: string
+        questions:
+          type: array
+          items:
+            type: string
+
+    StayInterviewEntry:
+      type: object
+      required:
+        - id
+        - employeeId
+        - name
+        - department
+        - jobRole
+        - riskScore
+        - riskLevel
+        - riskFactors
+        - salary
+        - yearsAtCompany
+        - urgency
+        - openingQuestion
+        - conversationGuide
+        - redFlags
+        - recommendedActions
+        - suggestedInterviewer
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: string
+        name:
+          type: string
+        department:
+          type: string
+        jobRole:
+          type: string
+        riskScore:
+          type: number
+        riskLevel:
+          type: string
+          enum: [high, medium, low]
+        riskFactors:
+          type: array
+          items:
+            type: string
+        salary:
+          type: number
+        yearsAtCompany:
+          type: number
+        urgency:
+          type: string
+          enum: [critical, high, standard]
+        openingQuestion:
+          type: string
+        conversationGuide:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConversationGuideSection"
+        redFlags:
+          type: array
+          items:
+            type: string
+        recommendedActions:
+          type: array
+          items:
+            type: string
+        suggestedInterviewer:
+          type: string
+
+    StayInterviewSchedule:
+      type: object
+      required:
+        - month
+        - totalHighRisk
+        - employees
+      properties:
+        month:
+          type: string
+        totalHighRisk:
+          type: integer
+        employees:
+          type: array
+          items:
+            $ref: "#/components/schemas/StayInterviewEntry"

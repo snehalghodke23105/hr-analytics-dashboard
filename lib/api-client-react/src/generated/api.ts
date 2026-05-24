@@ -36,6 +36,7 @@ import type {
   SalaryByDepartment,
   SalaryByRole,
   SatisfactionAnalysis,
+  StayInterviewSchedule,
   TenureBucket
 } from './api.schemas';
 
@@ -1358,6 +1359,84 @@ export function useGetTenureAnalysis<TData = Awaited<ReturnType<typeof getTenure
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetTenureAnalysisQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetStayInterviewScheduleUrl = () => {
+
+
+
+
+  return `/api/hr/stay-interviews/schedule`
+}
+
+/**
+ * Returns the top 20 highest-risk employees for the current month with personalized conversation guides
+ * @summary Get monthly stay-interview schedule
+ */
+export const getStayInterviewSchedule = async ( options?: RequestInit): Promise<StayInterviewSchedule> => {
+
+  return customFetch<StayInterviewSchedule>(getGetStayInterviewScheduleUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetStayInterviewScheduleQueryKey = () => {
+    return [
+    `/api/hr/stay-interviews/schedule`
+    ] as const;
+    }
+
+
+export const getGetStayInterviewScheduleQueryOptions = <TData = Awaited<ReturnType<typeof getStayInterviewSchedule>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStayInterviewSchedule>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetStayInterviewScheduleQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStayInterviewSchedule>>> = ({ signal }) => getStayInterviewSchedule({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStayInterviewSchedule>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetStayInterviewScheduleQueryResult = NonNullable<Awaited<ReturnType<typeof getStayInterviewSchedule>>>
+export type GetStayInterviewScheduleQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get monthly stay-interview schedule
+ */
+
+export function useGetStayInterviewSchedule<TData = Awaited<ReturnType<typeof getStayInterviewSchedule>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStayInterviewSchedule>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetStayInterviewScheduleQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

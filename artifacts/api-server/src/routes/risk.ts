@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, employeesTable } from "@workspace/db";
 import { eq, and, sql, count, avg } from "drizzle-orm";
 import { computeRiskScore } from "../lib/riskScoring";
+import { generateStayInterviewGuide } from "../lib/talkingPoints";
 
 const router: IRouter = Router();
 
@@ -13,6 +14,74 @@ function deterministicName(id: number): string {
   const last = LAST_NAMES[Math.floor(id / FIRST_NAMES.length) % LAST_NAMES.length];
   return `${first} ${last}`;
 }
+
+// GET /hr/stay-interviews/schedule
+router.get("/hr/stay-interviews/schedule", async (req, res): Promise<void> => {
+  try {
+    const allEmployees = await db.select().from(employeesTable);
+
+    const scored = allEmployees.map((e) => {
+      const risk = computeRiskScore({
+        satisfactionScore: e.satisfactionScore,
+        overtime: e.overtime,
+        workLifeBalance: e.workLifeBalance,
+        yearsAtCompany: e.yearsAtCompany,
+        performanceRating: e.performanceRating,
+        department: e.department,
+        attendanceRate: e.attendanceRate,
+      });
+      return { e, risk };
+    });
+
+    scored.sort((a, b) => b.risk.riskScore - a.risk.riskScore);
+    const top20 = scored.slice(0, 20);
+
+    const now = new Date();
+    const month = now.toLocaleString("en-US", { month: "long", year: "numeric" });
+    const totalHighRisk = scored.filter((s) => s.risk.riskLevel === "high").length;
+
+    const employees = top20.map(({ e, risk }) => {
+      const guide = generateStayInterviewGuide({
+        riskScore: risk.riskScore,
+        riskLevel: risk.riskLevel,
+        riskFactors: risk.riskFactors,
+        satisfactionScore: e.satisfactionScore,
+        overtime: e.overtime,
+        workLifeBalance: e.workLifeBalance,
+        yearsAtCompany: e.yearsAtCompany,
+        performanceRating: e.performanceRating,
+        department: e.department,
+        attendanceRate: e.attendanceRate,
+        salary: Number(e.salary),
+        id: e.id,
+      });
+
+      return {
+        id: e.id,
+        employeeId: e.employeeId,
+        name: deterministicName(e.id),
+        department: e.department,
+        jobRole: e.jobRole,
+        riskScore: risk.riskScore,
+        riskLevel: risk.riskLevel,
+        riskFactors: risk.riskFactors,
+        salary: Number(e.salary),
+        yearsAtCompany: e.yearsAtCompany,
+        urgency: guide.urgency,
+        openingQuestion: guide.openingQuestion,
+        conversationGuide: guide.conversationGuide,
+        redFlags: guide.redFlags,
+        recommendedActions: guide.recommendedActions,
+        suggestedInterviewer: guide.suggestedInterviewer,
+      };
+    });
+
+    res.json({ month, totalHighRisk, employees });
+  } catch (err) {
+    req.log.error({ err }, "Failed to build stay-interview schedule");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
 
 // GET /hr/attrition/risk-scores
 router.get("/hr/attrition/risk-scores", async (req, res): Promise<void> => {

@@ -235,6 +235,54 @@ export interface AttritionRiskSummary {
   riskScoreDistribution: RiskBucket[];
 }
 
+export interface ConversationGuideSection {
+  topic: string;
+  questions: string[];
+}
+
+export type StayInterviewEntryRiskLevel = typeof StayInterviewEntryRiskLevel[keyof typeof StayInterviewEntryRiskLevel];
+
+
+export const StayInterviewEntryRiskLevel = {
+  high: 'high',
+  medium: 'medium',
+  low: 'low',
+} as const;
+
+export type StayInterviewEntryUrgency = typeof StayInterviewEntryUrgency[keyof typeof StayInterviewEntryUrgency];
+
+
+export const StayInterviewEntryUrgency = {
+  critical: 'critical',
+  high: 'high',
+  standard: 'standard',
+} as const;
+
+export interface StayInterviewEntry {
+  id: number;
+  employeeId: string;
+  name: string;
+  department: string;
+  jobRole: string;
+  riskScore: number;
+  riskLevel: StayInterviewEntryRiskLevel;
+  riskFactors: string[];
+  salary: number;
+  yearsAtCompany: number;
+  urgency: StayInterviewEntryUrgency;
+  openingQuestion: string;
+  conversationGuide: ConversationGuideSection[];
+  redFlags: string[];
+  recommendedActions: string[];
+  suggestedInterviewer: string;
+}
+
+export interface StayInterviewSchedule {
+  month: string;
+  totalHighRisk: number;
+  employees: StayInterviewEntry[];
+}
+
 export type GetEmployeesParams = {
 department?: string;
 attrition?: string;

@@ -11,6 +11,7 @@ import Demographics from "@/pages/demographics";
 import Salary from "@/pages/salary";
 import Satisfaction from "@/pages/satisfaction";
 import Employees from "@/pages/employees";
+import StayInterviews from "@/pages/stay-interviews";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/salary" component={Salary} />
       <Route path="/satisfaction" component={Satisfaction} />
       <Route path="/employees" component={Employees} />
+      <Route path="/stay-interviews" component={StayInterviews} />
       <Route component={NotFound} />
     </Switch>
   );

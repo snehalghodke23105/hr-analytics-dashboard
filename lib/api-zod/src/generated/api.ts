@@ -268,6 +268,37 @@ export const GetTenureAnalysisResponse = zod.array(GetTenureAnalysisResponseItem
 
 
 /**
+ * Returns the top 20 highest-risk employees for the current month with personalized conversation guides
+ * @summary Get monthly stay-interview schedule
+ */
+export const GetStayInterviewScheduleResponse = zod.object({
+  "month": zod.string(),
+  "totalHighRisk": zod.number(),
+  "employees": zod.array(zod.object({
+  "id": zod.number(),
+  "employeeId": zod.string(),
+  "name": zod.string(),
+  "department": zod.string(),
+  "jobRole": zod.string(),
+  "riskScore": zod.number(),
+  "riskLevel": zod.enum(['high', 'medium', 'low']),
+  "riskFactors": zod.array(zod.string()),
+  "salary": zod.number(),
+  "yearsAtCompany": zod.number(),
+  "urgency": zod.enum(['critical', 'high', 'standard']),
+  "openingQuestion": zod.string(),
+  "conversationGuide": zod.array(zod.object({
+  "topic": zod.string(),
+  "questions": zod.array(zod.string())
+})),
+  "redFlags": zod.array(zod.string()),
+  "recommendedActions": zod.array(zod.string()),
+  "suggestedInterviewer": zod.string()
+}))
+})
+
+
+/**
  * Returns a ranked list of employees with computed attrition risk scores based on overtime, satisfaction, tenure, work-life balance, and performance
  * @summary Get employee-level attrition risk scores
  */
