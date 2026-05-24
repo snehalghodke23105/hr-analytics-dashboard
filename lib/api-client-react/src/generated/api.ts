@@ -19,17 +19,20 @@ import type {
   AgeGroup,
   AttritionByDepartment,
   AttritionRiskFactor,
+  AttritionRiskSummary,
   AttritionTrend,
   DepartmentMetrics,
   EducationGroup,
   EmployeeListResponse,
   GenderGroup,
+  GetAttritionRiskScoresParams,
   GetEmployeesParams,
   HealthStatus,
   HiringTrend,
   HrSummary,
   OvertimeByDepartment,
   PromotionAnalysis,
+  RiskScoreListResponse,
   SalaryByDepartment,
   SalaryByRole,
   SatisfactionAnalysis,
@@ -1355,6 +1358,168 @@ export function useGetTenureAnalysis<TData = Awaited<ReturnType<typeof getTenure
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetTenureAnalysisQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetAttritionRiskScoresUrl = (params?: GetAttritionRiskScoresParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/hr/attrition/risk-scores?${stringifiedParams}` : `/api/hr/attrition/risk-scores`
+}
+
+/**
+ * Returns a ranked list of employees with computed attrition risk scores based on overtime, satisfaction, tenure, work-life balance, and performance
+ * @summary Get employee-level attrition risk scores
+ */
+export const getAttritionRiskScores = async (params?: GetAttritionRiskScoresParams, options?: RequestInit): Promise<RiskScoreListResponse> => {
+
+  return customFetch<RiskScoreListResponse>(getGetAttritionRiskScoresUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAttritionRiskScoresQueryKey = (params?: GetAttritionRiskScoresParams,) => {
+    return [
+    `/api/hr/attrition/risk-scores`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetAttritionRiskScoresQueryOptions = <TData = Awaited<ReturnType<typeof getAttritionRiskScores>>, TError = ErrorType<unknown>>(params?: GetAttritionRiskScoresParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAttritionRiskScores>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAttritionRiskScoresQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAttritionRiskScores>>> = ({ signal }) => getAttritionRiskScores(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAttritionRiskScores>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetAttritionRiskScoresQueryResult = NonNullable<Awaited<ReturnType<typeof getAttritionRiskScores>>>
+export type GetAttritionRiskScoresQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get employee-level attrition risk scores
+ */
+
+export function useGetAttritionRiskScores<TData = Awaited<ReturnType<typeof getAttritionRiskScores>>, TError = ErrorType<unknown>>(
+ params?: GetAttritionRiskScoresParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAttritionRiskScores>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetAttritionRiskScoresQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetAttritionRiskSummaryUrl = () => {
+
+
+
+
+  return `/api/hr/attrition/risk-summary`
+}
+
+/**
+ * @summary Get aggregate attrition risk summary
+ */
+export const getAttritionRiskSummary = async ( options?: RequestInit): Promise<AttritionRiskSummary> => {
+
+  return customFetch<AttritionRiskSummary>(getGetAttritionRiskSummaryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAttritionRiskSummaryQueryKey = () => {
+    return [
+    `/api/hr/attrition/risk-summary`
+    ] as const;
+    }
+
+
+export const getGetAttritionRiskSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getAttritionRiskSummary>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAttritionRiskSummary>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAttritionRiskSummaryQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAttritionRiskSummary>>> = ({ signal }) => getAttritionRiskSummary({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAttritionRiskSummary>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetAttritionRiskSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getAttritionRiskSummary>>>
+export type GetAttritionRiskSummaryQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get aggregate attrition risk summary
+ */
+
+export function useGetAttritionRiskSummary<TData = Awaited<ReturnType<typeof getAttritionRiskSummary>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAttritionRiskSummary>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetAttritionRiskSummaryQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

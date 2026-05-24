@@ -5,7 +5,8 @@ import {
   PieChart, 
   DollarSign, 
   Smile, 
-  Briefcase 
+  Briefcase,
+  ShieldAlert,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -14,6 +15,7 @@ export function Sidebar() {
   const navItems = [
     { href: "/", label: "Overview", icon: LayoutDashboard },
     { href: "/attrition", label: "Attrition Risk", icon: Briefcase },
+    { href: "/risk-scores", label: "Risk Scoring", icon: ShieldAlert },
     { href: "/demographics", label: "Demographics", icon: PieChart },
     { href: "/salary", label: "Compensation", icon: DollarSign },
     { href: "/satisfaction", label: "Satisfaction", icon: Smile },

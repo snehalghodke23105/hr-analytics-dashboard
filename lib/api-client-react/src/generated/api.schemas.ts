@@ -186,6 +186,55 @@ export interface TenureBucket {
   avgSalary: number;
 }
 
+export interface EmployeeRiskScore {
+  id: number;
+  employeeId: string;
+  name: string;
+  department: string;
+  jobRole: string;
+  /** 0-100 risk score, higher = more likely to leave */
+  riskScore: number;
+  /** high (>=70), medium (40-69), low (<40) */
+  riskLevel: string;
+  riskFactors: string[];
+  satisfactionScore: number;
+  overtime: string;
+  workLifeBalance: number;
+  yearsAtCompany: number;
+  performanceRating: number;
+  salary: number;
+}
+
+export interface RiskScoreListResponse {
+  employees: EmployeeRiskScore[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface DeptRiskSummary {
+  department: string;
+  avgRiskScore: number;
+  highRiskCount: number;
+  total: number;
+}
+
+export interface RiskBucket {
+  bucket: string;
+  count: number;
+}
+
+export interface AttritionRiskSummary {
+  highRiskCount: number;
+  mediumRiskCount: number;
+  lowRiskCount: number;
+  highRiskPercentage: number;
+  avgRiskScore: number;
+  topRiskDepartment: string;
+  byDepartment: DeptRiskSummary[];
+  riskScoreDistribution: RiskBucket[];
+}
+
 export type GetEmployeesParams = {
 department?: string;
 attrition?: string;
@@ -193,4 +242,20 @@ gender?: string;
 page?: number;
 pageSize?: number;
 };
+
+export type GetAttritionRiskScoresParams = {
+department?: string;
+riskLevel?: GetAttritionRiskScoresRiskLevel;
+page?: number;
+pageSize?: number;
+};
+
+export type GetAttritionRiskScoresRiskLevel = typeof GetAttritionRiskScoresRiskLevel[keyof typeof GetAttritionRiskScoresRiskLevel];
+
+
+export const GetAttritionRiskScoresRiskLevel = {
+  high: 'high',
+  medium: 'medium',
+  low: 'low',
+} as const;
 

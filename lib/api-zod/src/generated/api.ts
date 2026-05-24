@@ -267,3 +267,60 @@ export const GetTenureAnalysisResponseItem = zod.object({
 export const GetTenureAnalysisResponse = zod.array(GetTenureAnalysisResponseItem)
 
 
+/**
+ * Returns a ranked list of employees with computed attrition risk scores based on overtime, satisfaction, tenure, work-life balance, and performance
+ * @summary Get employee-level attrition risk scores
+ */
+export const GetAttritionRiskScoresQueryParams = zod.object({
+  "department": zod.coerce.string().optional(),
+  "riskLevel": zod.enum(['high', 'medium', 'low']).optional(),
+  "page": zod.coerce.number().optional(),
+  "pageSize": zod.coerce.number().optional()
+})
+
+export const GetAttritionRiskScoresResponse = zod.object({
+  "employees": zod.array(zod.object({
+  "id": zod.number(),
+  "employeeId": zod.string(),
+  "name": zod.string(),
+  "department": zod.string(),
+  "jobRole": zod.string(),
+  "riskScore": zod.number().describe('0-100 risk score, higher = more likely to leave'),
+  "riskLevel": zod.string().describe('high (>=70), medium (40-69), low (<40)'),
+  "riskFactors": zod.array(zod.string()),
+  "satisfactionScore": zod.number(),
+  "overtime": zod.string(),
+  "workLifeBalance": zod.number(),
+  "yearsAtCompany": zod.number(),
+  "performanceRating": zod.number(),
+  "salary": zod.number()
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "pageSize": zod.number()
+})
+
+
+/**
+ * @summary Get aggregate attrition risk summary
+ */
+export const GetAttritionRiskSummaryResponse = zod.object({
+  "highRiskCount": zod.number(),
+  "mediumRiskCount": zod.number(),
+  "lowRiskCount": zod.number(),
+  "highRiskPercentage": zod.number(),
+  "avgRiskScore": zod.number(),
+  "topRiskDepartment": zod.string(),
+  "byDepartment": zod.array(zod.object({
+  "department": zod.string(),
+  "avgRiskScore": zod.number(),
+  "highRiskCount": zod.number(),
+  "total": zod.number()
+})),
+  "riskScoreDistribution": zod.array(zod.object({
+  "bucket": zod.string(),
+  "count": zod.number()
+}))
+})
+
+

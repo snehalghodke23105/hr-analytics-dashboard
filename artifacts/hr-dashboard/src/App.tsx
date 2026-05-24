@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 
 import Dashboard from "@/pages/dashboard";
 import AttritionAnalysis from "@/pages/attrition";
+import RiskScores from "@/pages/risk-scores";
 import Demographics from "@/pages/demographics";
 import Salary from "@/pages/salary";
 import Satisfaction from "@/pages/satisfaction";
@@ -25,6 +26,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/attrition" component={AttritionAnalysis} />
+      <Route path="/risk-scores" component={RiskScores} />
       <Route path="/demographics" component={Demographics} />
       <Route path="/salary" component={Salary} />
       <Route path="/satisfaction" component={Satisfaction} />

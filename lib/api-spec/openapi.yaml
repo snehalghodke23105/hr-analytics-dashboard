@@ -282,6 +282,51 @@ paths:
                 items:
                   $ref: "#/components/schemas/TenureBucket"
 
+  /hr/attrition/risk-scores:
+    get:
+      operationId: getAttritionRiskScores
+      tags: [hr]
+      summary: Get employee-level attrition risk scores
+      description: Returns a ranked list of employees with computed attrition risk scores based on overtime, satisfaction, tenure, work-life balance, and performance
+      parameters:
+        - name: department
+          in: query
+          schema:
+            type: string
+        - name: riskLevel
+          in: query
+          schema:
+            type: string
+            enum: [high, medium, low]
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Employee risk scores
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskScoreListResponse"
+
+  /hr/attrition/risk-summary:
+    get:
+      operationId: getAttritionRiskSummary
+      tags: [hr]
+      summary: Get aggregate attrition risk summary
+      responses:
+        "200":
+          description: Risk summary metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttritionRiskSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -744,3 +789,134 @@ components:
           type: number
         avgSalary:
           type: number
+
+    EmployeeRiskScore:
+      type: object
+      required:
+        - id
+        - employeeId
+        - name
+        - department
+        - jobRole
+        - riskScore
+        - riskLevel
+        - riskFactors
+        - satisfactionScore
+        - overtime
+        - workLifeBalance
+        - yearsAtCompany
+        - performanceRating
+        - salary
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: string
+        name:
+          type: string
+        department:
+          type: string
+        jobRole:
+          type: string
+        riskScore:
+          type: number
+          description: 0-100 risk score, higher = more likely to leave
+        riskLevel:
+          type: string
+          description: "high (>=70), medium (40-69), low (<40)"
+        riskFactors:
+          type: array
+          items:
+            type: string
+        satisfactionScore:
+          type: number
+        overtime:
+          type: string
+        workLifeBalance:
+          type: integer
+        yearsAtCompany:
+          type: integer
+        performanceRating:
+          type: integer
+        salary:
+          type: number
+
+    RiskScoreListResponse:
+      type: object
+      required:
+        - employees
+        - total
+        - page
+        - pageSize
+      properties:
+        employees:
+          type: array
+          items:
+            $ref: "#/components/schemas/EmployeeRiskScore"
+        total:
+          type: integer
+        page:
+          type: integer
+        pageSize:
+          type: integer
+
+    AttritionRiskSummary:
+      type: object
+      required:
+        - highRiskCount
+        - mediumRiskCount
+        - lowRiskCount
+        - highRiskPercentage
+        - avgRiskScore
+        - topRiskDepartment
+        - byDepartment
+        - riskScoreDistribution
+      properties:
+        highRiskCount:
+          type: integer
+        mediumRiskCount:
+          type: integer
+        lowRiskCount:
+          type: integer
+        highRiskPercentage:
+          type: number
+        avgRiskScore:
+          type: number
+        topRiskDepartment:
+          type: string
+        byDepartment:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeptRiskSummary"
+        riskScoreDistribution:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskBucket"
+
+    DeptRiskSummary:
+      type: object
+      required:
+        - department
+        - avgRiskScore
+        - highRiskCount
+        - total
+      properties:
+        department:
+          type: string
+        avgRiskScore:
+          type: number
+        highRiskCount:
+          type: integer
+        total:
+          type: integer
+
+    RiskBucket:
+      type: object
+      required:
+        - bucket
+        - count
+      properties:
+        bucket:
+          type: string
+        count:
+          type: integer
