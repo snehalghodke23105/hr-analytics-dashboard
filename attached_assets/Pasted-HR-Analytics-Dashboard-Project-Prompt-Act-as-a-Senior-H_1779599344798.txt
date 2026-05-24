@@ -1,0 +1,305 @@
+HR Analytics Dashboard Project Prompt
+
+Act as a Senior HR Data Analyst, Power BI Developer, SQL Expert, and Business Intelligence Consultant.
+
+Help me build a complete end-to-end HR Analytics Dashboard project that is portfolio-ready and suitable for:
+
+Data Analyst roles
+HR Analyst roles
+Business Analyst roles
+Power BI Analyst roles
+
+The project should look like real corporate HR analytics work and not like a beginner college project.
+
+Project Objective
+
+Build a professional HR Analytics Dashboard to analyze:
+
+Employee attrition
+Workforce demographics
+Department performance
+Salary trends
+Employee satisfaction
+Attendance patterns
+Hiring trends
+Promotion analysis
+
+The final project must include:
+
+SQL analysis
+Python EDA
+Power BI dashboard
+Business KPIs
+HR insights
+Attrition analysis
+Executive reporting
+Dataset Requirements
+
+Suggest:
+
+Best HR analytics datasets from Kaggle
+Dataset schema
+Data dictionary
+Important columns
+Data quality issues
+Realistic business assumptions
+
+Include columns such as:
+
+Employee ID
+Age
+Gender
+Department
+Job role
+Salary
+Education
+Years at company
+Satisfaction score
+Performance rating
+Attrition
+Promotion status
+Work-life balance
+Overtime
+Attendance
+
+Also explain:
+
+Which columns are categorical
+Numerical columns
+Derived metrics
+Business Problem Statement
+
+Create realistic HR business problems such as:
+
+Why are employees leaving?
+Which department has highest attrition?
+Which employees are at high risk of leaving?
+What factors affect employee satisfaction?
+Is overtime linked to attrition?
+Which teams need HR intervention?
+
+Generate:
+
+Executive summary
+HR business goals
+Analytical objectives
+SQL Requirements
+
+Create:
+
+Database schema
+CREATE TABLE queries
+Data cleaning queries
+Duplicate handling
+Missing value handling
+Advanced SQL analysis
+
+Include:
+
+GROUP BY
+JOINS
+Window functions
+CTEs
+CASE statements
+Ranking queries
+Retention analysis
+
+Generate at least 25 professional SQL queries including:
+
+Attrition rate by department
+Salary distribution
+Gender diversity analysis
+Promotion trends
+Overtime analysis
+Employee tenure analysis
+Top-performing departments
+Satisfaction score trends
+Monthly hiring analysis
+
+Explain:
+
+Query logic
+Business meaning
+Decision-making impact
+Python Analysis
+
+Use:
+
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+
+Create:
+
+Data cleaning workflow
+Exploratory Data Analysis
+Missing value analysis
+Correlation heatmaps
+Attrition analysis
+Salary trend analysis
+Employee segmentation
+Satisfaction analysis
+Overtime analysis
+
+Include:
+
+Beautiful visualizations
+Business insights
+Statistical observations
+
+Also generate:
+
+Properly commented notebook
+Step-by-step explanations
+Feature engineering ideas
+KPI Requirements
+
+Create and explain:
+
+Attrition Rate
+Employee Retention Rate
+Average Salary
+Employee Satisfaction Score
+Promotion Rate
+Average Tenure
+Overtime Percentage
+Gender Ratio
+Hiring Rate
+Performance Score
+
+For each KPI provide:
+
+Formula
+SQL calculation
+DAX measure
+Business interpretation
+Power BI Dashboard Requirements
+
+Help me build a professional HR Analytics Dashboard.
+
+Create:
+
+Dashboard wireframe
+Dashboard layout
+Executive dashboard
+Employee overview dashboard
+Attrition dashboard
+Diversity dashboard
+
+Include:
+
+KPI cards
+Bar charts
+Pie charts
+Heatmaps
+Line charts
+Drill-through pages
+Filters
+Slicers
+Navigation buttons
+
+Suggest:
+
+Best color theme
+HR dashboard UI design
+Dashboard storytelling flow
+
+Also generate:
+
+DAX measures
+Power Query transformations
+Dashboard interactions
+Business Insights & Recommendations
+
+Generate:
+
+HR insights
+Employee behavior insights
+Attrition risk insights
+Salary optimization suggestions
+Workforce planning recommendations
+Diversity recommendations
+Retention strategies
+
+Make recommendations realistic and executive-level.
+
+Resume & LinkedIn Content
+
+Write:
+
+ATS-friendly resume bullet points
+LinkedIn project description
+GitHub README
+Project summary
+
+Make it sound professional and business-oriented.
+
+GitHub Structure
+
+Create professional project structure:
+
+hr-analytics-dashboard/
+│
+├── data/
+├── sql/
+├── notebooks/
+├── dashboard/
+├── reports/
+├── screenshots/
+├── README.md
+└── requirements.txt
+
+Also suggest:
+
+Naming conventions
+Documentation style
+Commit messages
+Interview Preparation
+
+Generate:
+
+HR analytics interview questions
+SQL interview questions
+Power BI interview questions
+Scenario-based business questions
+
+Also provide:
+
+Strong answers
+Business explanations
+Advanced Features
+
+Suggest advanced enhancements like:
+
+Attrition prediction model
+Machine learning integration
+Employee risk scoring
+Forecasting
+Streamlit dashboard
+Automated reporting
+
+Explain:
+
+How to implement
+Why it improves portfolio quality
+Final Deliverables
+
+Provide:
+
+Step-by-step implementation roadmap
+Beginner-to-advanced learning plan
+30-day project timeline
+Portfolio presentation tips
+Dashboard storytelling tips
+Common mistakes to avoid
+
+The project must:
+
+Look enterprise-level
+Be visually attractive
+Be recruiter-friendly
+Showcase business understanding
+Demonstrate SQL + Python + Power BI skills
+Include realistic HR insights

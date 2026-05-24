@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: HR Analytics Dashboard API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: hr
+    description: HR Analytics operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,262 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /hr/summary:
+    get:
+      operationId: getHrSummary
+      tags: [hr]
+      summary: Get HR KPI summary
+      description: Returns top-level KPI metrics for the HR dashboard
+      responses:
+        "200":
+          description: HR summary metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HrSummary"
+
+  /hr/employees:
+    get:
+      operationId: getEmployees
+      tags: [hr]
+      summary: Get employee list
+      description: Returns paginated list of employees with optional filters
+      parameters:
+        - name: department
+          in: query
+          schema:
+            type: string
+        - name: attrition
+          in: query
+          schema:
+            type: string
+        - name: gender
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Employee list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeeListResponse"
+
+  /hr/attrition/by-department:
+    get:
+      operationId: getAttritionByDepartment
+      tags: [hr]
+      summary: Get attrition rate by department
+      responses:
+        "200":
+          description: Attrition by department
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AttritionByDepartment"
+
+  /hr/attrition/trends:
+    get:
+      operationId: getAttritionTrends
+      tags: [hr]
+      summary: Get monthly attrition trends
+      responses:
+        "200":
+          description: Monthly attrition trend data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AttritionTrend"
+
+  /hr/attrition/risk-factors:
+    get:
+      operationId: getAttritionRiskFactors
+      tags: [hr]
+      summary: Get attrition risk factor analysis
+      responses:
+        "200":
+          description: Risk factor breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AttritionRiskFactor"
+
+  /hr/departments:
+    get:
+      operationId: getDepartments
+      tags: [hr]
+      summary: Get department performance metrics
+      responses:
+        "200":
+          description: Department metrics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DepartmentMetrics"
+
+  /hr/demographics/age:
+    get:
+      operationId: getAgeDemographics
+      tags: [hr]
+      summary: Get age group distribution
+      responses:
+        "200":
+          description: Age group breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgeGroup"
+
+  /hr/demographics/gender:
+    get:
+      operationId: getGenderDemographics
+      tags: [hr]
+      summary: Get gender distribution
+      responses:
+        "200":
+          description: Gender breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GenderGroup"
+
+  /hr/demographics/education:
+    get:
+      operationId: getEducationDemographics
+      tags: [hr]
+      summary: Get education level distribution
+      responses:
+        "200":
+          description: Education breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EducationGroup"
+
+  /hr/salary/by-department:
+    get:
+      operationId: getSalaryByDepartment
+      tags: [hr]
+      summary: Get salary distribution by department
+      responses:
+        "200":
+          description: Salary by department
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SalaryByDepartment"
+
+  /hr/salary/by-role:
+    get:
+      operationId: getSalaryByRole
+      tags: [hr]
+      summary: Get salary distribution by job role
+      responses:
+        "200":
+          description: Salary by role
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SalaryByRole"
+
+  /hr/satisfaction:
+    get:
+      operationId: getSatisfactionAnalysis
+      tags: [hr]
+      summary: Get satisfaction score analysis
+      responses:
+        "200":
+          description: Satisfaction breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SatisfactionAnalysis"
+
+  /hr/hiring/trends:
+    get:
+      operationId: getHiringTrends
+      tags: [hr]
+      summary: Get monthly hiring trends
+      responses:
+        "200":
+          description: Monthly hiring data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HiringTrend"
+
+  /hr/promotions:
+    get:
+      operationId: getPromotionAnalysis
+      tags: [hr]
+      summary: Get promotion analysis
+      responses:
+        "200":
+          description: Promotion data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromotionAnalysis"
+
+  /hr/overtime:
+    get:
+      operationId: getOvertimeAnalysis
+      tags: [hr]
+      summary: Get overtime analysis
+      responses:
+        "200":
+          description: Overtime data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OvertimeByDepartment"
+
+  /hr/tenure:
+    get:
+      operationId: getTenureAnalysis
+      tags: [hr]
+      summary: Get employee tenure distribution
+      responses:
+        "200":
+          description: Tenure distribution
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TenureBucket"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +292,455 @@ components:
       required:
         - status
 
+    HrSummary:
+      type: object
+      required:
+        - totalEmployees
+        - attritionRate
+        - avgSalary
+        - avgSatisfactionScore
+        - promotionRate
+        - overtimePercentage
+        - avgTenureYears
+        - genderRatio
+        - hiringRateThisMonth
+        - avgPerformanceScore
+        - activeEmployees
+        - totalAttrited
+      properties:
+        totalEmployees:
+          type: integer
+        activeEmployees:
+          type: integer
+        totalAttrited:
+          type: integer
+        attritionRate:
+          type: number
+        avgSalary:
+          type: number
+        avgSatisfactionScore:
+          type: number
+        promotionRate:
+          type: number
+        overtimePercentage:
+          type: number
+        avgTenureYears:
+          type: number
+        genderRatio:
+          type: number
+          description: Percentage of female employees
+        hiringRateThisMonth:
+          type: integer
+        avgPerformanceScore:
+          type: number
+
+    Employee:
+      type: object
+      required:
+        - id
+        - employeeId
+        - age
+        - gender
+        - department
+        - jobRole
+        - salary
+        - education
+        - yearsAtCompany
+        - satisfactionScore
+        - performanceRating
+        - attrition
+        - promoted
+        - workLifeBalance
+        - overtime
+        - attendanceRate
+        - hireDate
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: string
+        age:
+          type: integer
+        gender:
+          type: string
+        department:
+          type: string
+        jobRole:
+          type: string
+        salary:
+          type: number
+        education:
+          type: string
+        yearsAtCompany:
+          type: integer
+        satisfactionScore:
+          type: number
+        performanceRating:
+          type: integer
+        attrition:
+          type: string
+        promoted:
+          type: string
+        workLifeBalance:
+          type: integer
+        overtime:
+          type: string
+        attendanceRate:
+          type: number
+        hireDate:
+          type: string
+
+    EmployeeListResponse:
+      type: object
+      required:
+        - employees
+        - total
+        - page
+        - pageSize
+      properties:
+        employees:
+          type: array
+          items:
+            $ref: "#/components/schemas/Employee"
+        total:
+          type: integer
+        page:
+          type: integer
+        pageSize:
+          type: integer
+
+    AttritionByDepartment:
+      type: object
+      required:
+        - department
+        - total
+        - attrited
+        - attritionRate
+        - avgSatisfaction
+      properties:
+        department:
+          type: string
+        total:
+          type: integer
+        attrited:
+          type: integer
+        attritionRate:
+          type: number
+        avgSatisfaction:
+          type: number
+
+    AttritionTrend:
+      type: object
+      required:
+        - month
+        - attritions
+        - hires
+        - netChange
+      properties:
+        month:
+          type: string
+        attritions:
+          type: integer
+        hires:
+          type: integer
+        netChange:
+          type: integer
+
+    AttritionRiskFactor:
+      type: object
+      required:
+        - factor
+        - category
+        - attritionRate
+        - employeeCount
+      properties:
+        factor:
+          type: string
+        category:
+          type: string
+        attritionRate:
+          type: number
+        employeeCount:
+          type: integer
+
+    DepartmentMetrics:
+      type: object
+      required:
+        - department
+        - headcount
+        - avgSalary
+        - avgSatisfaction
+        - attritionRate
+        - promotionRate
+        - overtimeRate
+        - avgPerformance
+      properties:
+        department:
+          type: string
+        headcount:
+          type: integer
+        avgSalary:
+          type: number
+        avgSatisfaction:
+          type: number
+        attritionRate:
+          type: number
+        promotionRate:
+          type: number
+        overtimeRate:
+          type: number
+        avgPerformance:
+          type: number
+
+    AgeGroup:
+      type: object
+      required:
+        - ageGroup
+        - count
+        - attritionRate
+      properties:
+        ageGroup:
+          type: string
+        count:
+          type: integer
+        attritionRate:
+          type: number
+
+    GenderGroup:
+      type: object
+      required:
+        - gender
+        - count
+        - percentage
+        - avgSalary
+        - attritionRate
+      properties:
+        gender:
+          type: string
+        count:
+          type: integer
+        percentage:
+          type: number
+        avgSalary:
+          type: number
+        attritionRate:
+          type: number
+
+    EducationGroup:
+      type: object
+      required:
+        - education
+        - count
+        - percentage
+        - avgSalary
+        - attritionRate
+      properties:
+        education:
+          type: string
+        count:
+          type: integer
+        percentage:
+          type: number
+        avgSalary:
+          type: number
+        attritionRate:
+          type: number
+
+    SalaryByDepartment:
+      type: object
+      required:
+        - department
+        - avgSalary
+        - minSalary
+        - maxSalary
+        - medianSalary
+      properties:
+        department:
+          type: string
+        avgSalary:
+          type: number
+        minSalary:
+          type: number
+        maxSalary:
+          type: number
+        medianSalary:
+          type: number
+
+    SalaryByRole:
+      type: object
+      required:
+        - jobRole
+        - department
+        - avgSalary
+        - employeeCount
+      properties:
+        jobRole:
+          type: string
+        department:
+          type: string
+        avgSalary:
+          type: number
+        employeeCount:
+          type: integer
+
+    SatisfactionAnalysis:
+      type: object
+      required:
+        - distribution
+        - byDepartment
+        - byOvertime
+      properties:
+        distribution:
+          type: array
+          items:
+            $ref: "#/components/schemas/SatisfactionBucket"
+        byDepartment:
+          type: array
+          items:
+            $ref: "#/components/schemas/SatisfactionByDepartment"
+        byOvertime:
+          type: array
+          items:
+            $ref: "#/components/schemas/SatisfactionByOvertime"
+
+    SatisfactionBucket:
+      type: object
+      required:
+        - label
+        - score
+        - count
+      properties:
+        label:
+          type: string
+        score:
+          type: integer
+        count:
+          type: integer
+
+    SatisfactionByDepartment:
+      type: object
+      required:
+        - department
+        - avgScore
+      properties:
+        department:
+          type: string
+        avgScore:
+          type: number
+
+    SatisfactionByOvertime:
+      type: object
+      required:
+        - overtime
+        - avgScore
+        - count
+      properties:
+        overtime:
+          type: string
+        avgScore:
+          type: number
+        count:
+          type: integer
+
+    HiringTrend:
+      type: object
+      required:
+        - month
+        - hires
+        - department
+      properties:
+        month:
+          type: string
+        hires:
+          type: integer
+        department:
+          type: string
+
+    PromotionAnalysis:
+      type: object
+      required:
+        - byDepartment
+        - byTenure
+        - overallRate
+      properties:
+        overallRate:
+          type: number
+        byDepartment:
+          type: array
+          items:
+            $ref: "#/components/schemas/PromotionByDepartment"
+        byTenure:
+          type: array
+          items:
+            $ref: "#/components/schemas/PromotionByTenure"
+
+    PromotionByDepartment:
+      type: object
+      required:
+        - department
+        - total
+        - promoted
+        - promotionRate
+      properties:
+        department:
+          type: string
+        total:
+          type: integer
+        promoted:
+          type: integer
+        promotionRate:
+          type: number
+
+    PromotionByTenure:
+      type: object
+      required:
+        - tenureGroup
+        - promotionRate
+        - count
+      properties:
+        tenureGroup:
+          type: string
+        promotionRate:
+          type: number
+        count:
+          type: integer
+
+    OvertimeByDepartment:
+      type: object
+      required:
+        - department
+        - total
+        - overtimeCount
+        - overtimeRate
+        - attritionWithOvertime
+        - attritionWithoutOvertime
+      properties:
+        department:
+          type: string
+        total:
+          type: integer
+        overtimeCount:
+          type: integer
+        overtimeRate:
+          type: number
+        attritionWithOvertime:
+          type: number
+        attritionWithoutOvertime:
+          type: number
+
+    TenureBucket:
+      type: object
+      required:
+        - tenureGroup
+        - count
+        - attritionRate
+        - avgSalary
+      properties:
+        tenureGroup:
+          type: string
+        count:
+          type: integer
+        attritionRate:
+          type: number
+        avgSalary:
+          type: number
