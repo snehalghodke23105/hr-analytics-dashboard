@@ -1,5 +1,7 @@
 # Nexus HR Analytics Dashboard
 
+[![CI](https://github.com/snehalghodke23105/hr-analytics-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/snehalghodke23105/hr-analytics-dashboard/actions/workflows/ci.yml)
+
 A **portfolio-grade, enterprise-level HR Analytics platform** built with a full TypeScript stack. Provides real-time workforce intelligence across 1,200 employees — including attrition risk scoring, demographic breakdowns, compensation analysis, satisfaction tracking, and an AI-assisted stay-interview scheduler.
 
 Live demo: *(deploy via Replit to generate a public URL)*
